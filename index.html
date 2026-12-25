@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Timur Daulbai — Machine Learning · Data · Karakalpak AI</title>
+<meta name="description" content="Timur Daulbai — final-year Computer Technology student building practical software and exploring AI for the Karakalpak language." />
+<link rel="icon" href="https://github.com/daulbai.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+<style>
+  :root{--text:#e5e7eb;--muted:#94a3b8;--blue:#1e3a8a;--violet:#7c3aed;--cyan:#22d3ee}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(900px 500px at 85% -10%,rgba(124,58,237,.35),transparent 60%),radial-gradient(800px 500px at -10% 20%,rgba(34,211,238,.18),transparent 60%),linear-gradient(180deg,#0d1117 0%,#0b1020 55%,#0d1117 100%);color:var(--text);line-height:1.65}
+  a{color:var(--cyan);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1020px;margin:0 auto;padding:0 22px}
+  header{position:sticky;top:0;z-index:10;backdrop-filter:blur(12px);background:rgba(13,17,23,.72);border-bottom:1px solid rgba(148,163,184,.16)}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:800}
+  .brand img{width:38px;height:38px;border-radius:50%;border:2px solid rgba(34,211,238,.6)}
+  .nav nav a{color:var(--muted);margin-left:22px;font-weight:600;font-size:.95rem}
+  .nav nav a:hover{color:#fff;text-decoration:none}
+  .hero{padding:84px 0 56px;text-align:center}
+  .hero img.avatar{width:148px;height:148px;border-radius:50%;border:3px solid rgba(124,58,237,.8);box-shadow:0 0 0 6px rgba(34,211,238,.12),0 24px 60px rgba(0,0,0,.55)}
+  .kicker{font-family:'JetBrains Mono',monospace;color:var(--cyan);letter-spacing:2.5px;text-transform:uppercase;font-size:.82rem;margin:26px 0 10px}
+  h1{font-size:clamp(2.6rem,7vw,4.6rem);font-weight:800;line-height:1.05;background:linear-gradient(92deg,#fff 10%,#93c5fd 45%,#c4b5fd 75%,#22d3ee 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .tagline{font-size:clamp(1.05rem,2.6vw,1.35rem);color:var(--muted);max-width:720px;margin:18px auto 0}
+  .tagline strong{color:#fff}
+  .cta{margin-top:34px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .btn{display:inline-block;padding:13px 26px;border-radius:999px;font-weight:700;transition:transform .15s ease}
+  .btn:hover{transform:translateY(-2px);text-decoration:none}
+  .btn-primary{color:#fff;background:linear-gradient(92deg,var(--blue),var(--violet));box-shadow:0 12px 32px rgba(124,58,237,.4)}
+  .btn-ghost{color:var(--text);border:1px solid rgba(148,163,184,.4);background:rgba(17,24,39,.6)}
+  section{padding:52px 0 8px}
+  h2{font-size:1.9rem;font-weight:800;margin-bottom:8px;display:flex;align-items:center;gap:14px}
+  h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(124,58,237,.7),transparent)}
+  .sub{color:var(--muted);margin-bottom:26px;max-width:760px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+  .card{background:linear-gradient(180deg,rgba(17,24,39,.92),rgba(15,23,42,.92));border:1px solid rgba(148,163,184,.18);border-radius:18px;padding:26px;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+  .card:hover{transform:translateY(-5px);border-color:rgba(34,211,238,.55);box-shadow:0 20px 44px rgba(0,0,0,.45)}
+  .card .icon{font-size:2rem;margin-bottom:12px}
+  .card h3{font-size:1.22rem;margin-bottom:8px}
+  .card p{color:var(--muted);font-size:.97rem}
+  .tags{margin-top:16px;display:flex;gap:8px;flex-wrap:wrap}
+  .tag{font-family:'JetBrains Mono',monospace;font-size:.74rem;font-weight:700;padding:5px 11px;border-radius:999px;color:#c4b5fd;background:rgba(124,58,237,.16);border:1px solid rgba(124,58,237,.45)}
+  .card .link{display:inline-block;margin-top:18px;font-weight:700}
+  .skills{display:flex;gap:10px;flex-wrap:wrap}
+  .skill{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:.88rem;padding:10px 18px;border-radius:12px;color:#e0f2fe;background:linear-gradient(180deg,rgba(30,58,138,.55),rgba(15,23,42,.9));border:1px solid rgba(59,130,246,.4)}
+  .about{background:linear-gradient(180deg,rgba(17,24,39,.92),rgba(15,23,42,.92));border:1px solid rgba(148,163,184,.18);border-radius:18px;padding:30px}
+  .about p{color:var(--muted);margin-bottom:14px}
+  .about strong{color:#fff}
+  .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:22px}
+  .fact{border:1px solid rgba(148,163,184,.16);border-radius:14px;padding:18px;background:rgba(13,17,23,.55)}
+  .fact .n{font-size:1.5rem;font-weight:800;color:var(--cyan)}
+  .fact .l{color:var(--muted);font-size:.9rem}
+  .contact{text-align:center;padding:64px 0 30px}
+  .contact h2{justify-content:center}
+  .contact h2::after{display:none}
+  footer{text-align:center;color:var(--muted);font-size:.9rem;padding:30px 0 44px;border-top:1px solid rgba(148,163,184,.14);margin-top:44px}
+  @media (max-width:640px){.nav nav a{margin-left:14px;font-size:.88rem}.hero{padding:56px 0 40px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <div class="brand"><img src="https://github.com/daulbai.png" alt="TD" /> Timur Daulbai</div>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="hero">
+    <img class="avatar" src="https://github.com/daulbai.png" alt="Timur Daulbai" />
+    <div class="kicker">Machine Learning · Data · Karakalpak AI</div>
+    <h1>Timur Daulbai</h1>
+    <p class="tagline">Final-year Computer Technology student building <strong>practical software</strong> and exploring how AI can serve <strong>low-resource languages</strong> — starting with Karakalpak.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="https://github.com/daulbai">GitHub Profile</a>
+      <a class="btn btn-ghost" href="#projects">View Projects</a>
+    </div>
+  </div>
+  <section id="about">
+    <h2>💠 About me</h2>
+    <p class="sub">Student, builder, and aspiring ML engineer from Karakalpakstan, studying in Türkiye.</p>
+    <div class="about">
+      <p>I'm a final-year student at <strong>Bartın University</strong>, studying <strong>Computer Technology and Information Systems</strong>. My strongest ground is programming and applied work — I like turning coursework into software that actually runs.</p>
+      <p>My main interests are <strong>machine learning, data analysis and artificial intelligence</strong>. A long-term goal of mine is language technology for <strong>Karakalpak</strong>: an AI that understands and speaks my native language well.</p>
+      <p>Right now I'm focused on machine learning fundamentals, statistics, fuzzy logic, big data analysis and computer networks.</p>
+      <div class="facts">
+        <div class="fact"><div class="n">Final year</div><div class="l">Bartın University, Türkiye</div></div>
+        <div class="fact"><div class="n">ML &amp; Data</div><div class="l">Main direction</div></div>
+        <div class="fact"><div class="n">Karakalpak AI</div><div class="l">Long-term mission</div></div>
+      </div>
+    </div>
+  </section>
+  <section id="projects">
+    <h2>🚀 Projects</h2>
+    <p class="sub">Selected work — practical tools and coursework turned into working software.</p>
+    <div class="grid">
+      <article class="card">
+        <div class="icon">🛒</div>
+        <h3>bakkal-stok</h3>
+        <p>Stock and sales tracking system for a small grocery store — inventory and sales management in a simple web interface.</p>
+        <div class="tags"><span class="tag">HTML</span><span class="tag">inventory</span><span class="tag">small-business</span></div>
+        <a class="link" href="https://github.com/daulbai/bakkal-stok">View on GitHub →</a>
+      </article>
+      <article class="card">
+        <div class="icon">🕸️</div>
+        <h3>grup_9</h3>
+        <p>Python and Streamlit project analyzing delay and reliability on a 250-node network topology.</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Streamlit</span><span class="tag">network-analysis</span></div>
+        <a class="link" href="https://github.com/daulbai/grup_9">View on GitHub →</a>
+      </article>
+      <article class="card">
+        <div class="icon">🌐</div>
+        <h3>bsm317-network-project</h3>
+        <p>Computer networks group project at Bartın University — building network services and protocols as a team.</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">networks</span><span class="tag">team-project</span></div>
+        <a class="link" href="https://github.com/prirahmd/bsm317-network-project">View on GitHub →</a>
+      </article>
+    </div>
+  </section>
+  <section id="skills">
+    <h2>🧰 Skills</h2>
+    <p class="sub">Languages and tools I work with.</p>
+    <div class="skills">
+      <span class="skill">Python</span><span class="skill">Java</span><span class="skill">C++</span><span class="skill">C#</span><span class="skill">HTML</span><span class="skill">Git &amp; GitHub</span><span class="skill">MATLAB</span><span class="skill">Linux</span><span class="skill">Streamlit</span><span class="skill">Data Analysis</span>
+    </div>
+  </section>
+  <section id="contact" class="contact">
+    <h2>📬 Get in touch</h2>
+    <p class="sub" style="margin-left:auto;margin-right:auto">Open to learning, collaboration and interesting problems — especially around ML, data and language technology.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="https://github.com/daulbai">github.com/daulbai</a>
+      <a class="btn btn-ghost" href="mailto:tdawlbaev@gmail.com">tdawlbaev@gmail.com</a>
+    </div>
+  </section>
+</main>
+<footer>© 2026 Timur Daulbai · Bartın, Türkiye · Built with GitHub Pages</footer>
+</body>
+</html>
